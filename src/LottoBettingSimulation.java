@@ -6,7 +6,7 @@ public class LottoBettingSimulation {
     static Scanner scanner = new Scanner(System.in);
     static Random random = new Random();
 
-    static long balance = 1000; // Starting virtual credits
+    static long balance = 1000;
 
     public static void main(String[] args) {
 
@@ -46,7 +46,7 @@ public class LottoBettingSimulation {
         }
     }
 
-    // Main Lotto game
+
     public static long playLotto() {
 
         if (balance <= 0) {
@@ -64,7 +64,7 @@ public class LottoBettingSimulation {
 
         balance -= bet;
 
-        // Player selects 6 numbers
+
         List<Integer> playerNumbers = new ArrayList<>();
 
         System.out.println("\nSelect your 6 Lotto numbers (1-49):");
@@ -85,7 +85,7 @@ public class LottoBettingSimulation {
 
         Collections.sort(playerNumbers);
 
-        // Generate 6 random winning numbers
+
         Set<Integer> winningSet = new HashSet<>();
 
         while (winningSet.size() < 6) {
@@ -97,7 +97,7 @@ public class LottoBettingSimulation {
 
         Collections.sort(winningNumbers);
 
-        // Compare player numbers with winning numbers
+
         List<Integer> matchedNumbers = new ArrayList<>();
 
         for (int number : playerNumbers) {
@@ -109,14 +109,14 @@ public class LottoBettingSimulation {
 
         int matches = matchedNumbers.size();
 
-        // Calculate winnings
+
         int multiplier = getMultiplier(matches);
 
         long winnings = bet * multiplier;
 
         balance += winnings;
 
-        // Display results
+
         System.out.println("\n========== GAME RESULTS ==========");
 
         System.out.println("Your numbers:    " + playerNumbers);
@@ -142,7 +142,7 @@ public class LottoBettingSimulation {
         return balance;
     }
 
-    // Determines the payout multiplier
+
     public static int getMultiplier(int matches) {
 
         switch (matches) {
@@ -164,7 +164,7 @@ public class LottoBettingSimulation {
         }
     }
 
-    // Validates numerical input
+
     public static long readNumber(
             String message, long min, long max
     ) {
